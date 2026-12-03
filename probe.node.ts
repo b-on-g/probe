@@ -198,6 +198,10 @@ namespace $ {
 			this.server.close()
 		}
 
+		destructor() {
+			this.close()
+		}
+
 		uri( path: string ) {
 			if( /^https?:\/\//.test( path ) ) return path
 			return `http://127.0.0.1:${ this.port }${ path.startsWith( '/' ) ? '' : '/' }${ path }`
@@ -487,6 +491,10 @@ namespace $ {
 		close() {
 			try { this.socket?.close() } catch( error ) {}
 			try { this.child?.kill( 'SIGKILL' ) } catch( error ) {}
+		}
+
+		destructor() {
+			this.close()
 		}
 
 	}
